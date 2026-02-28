@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="记账本">
+    <title>记账本</title>
+    <link rel="stylesheet" href="css/style.css?v=3">
+    <!-- Supabase 全局 CDN（挂载到 window.supabase） -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Chart.js 图表库，用于统计页面 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <!-- Import Map：让浏览器原生解析 import 'vue' -->
+    <script type="importmap">
+      { "imports": { "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js" } }
+    </script>
+</head>
+
+<body>
+    <div id="app" v-cloak>
+        <login-page v-if="currentApp === 'login'" @login-success="handleLoginSuccess"></login-page>
+
+        <home-page v-if="currentApp === 'home'" @open-app="openApp" @logout="handleLogout"></home-page>
+
+        <expense-app v-if="currentApp === 'expense'" @back-home="backToHome"></expense-app>
+
+        <inventory-page v-if="currentApp === 'inventory'" @back-home="backToHome"></inventory-page>
+    </div>
+
+    <script type="module">
+        // 添加时间戳强制所有 import 刷新缓存
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = 'js/app.js?t=' + new Date().getTime();
+        document.body.appendChild(script);
+    </script>
+</body>
+
+</html>

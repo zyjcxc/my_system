@@ -1,0 +1,5 @@
+index.html：充当总路由和 Layout 母版，负责全局样式和挂载点。
+js/app.js：等于 Application.java 启动类，负责注册组件和状态流转。
+js/config.js：等于 application.yml，统一存放你的秘钥。
+js/api.js：等于 Repository/DAO 层，所有直连操作数据库（Supabase）的方法都统一封装在这里，页面里绝对不会出现直接写库的代码。
+js/components/：等于 Controller + 视图。我为你创建了 ExpenseTracker.js (记账) 和 InventoryManager.js (收纳) 两个完全独立的业务模块互不干扰。
